@@ -34,7 +34,9 @@ Tests use Node's `node:test` and `node:assert/strict`, with TypeScript loaded th
 
 ## Commit & Pull Request Guidelines
 
-There is no commit history yet. Use short imperative subjects, such as `Fix page reorder validation`, and keep changes focused. PRs should explain the problem, implementation, and verification; link relevant issues and include screenshots for visible UI changes. Identify schema or configuration changes explicitly.
+All commit messages must follow Conventional Commits: `<type>[optional scope][!]: <description>`. Use an appropriate type, such as `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, or `ci`, and a short imperative description, for example `fix: validate page reorder requests`. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer. Keep changes focused.
+
+PRs should explain the problem, implementation, and verification; link relevant issues and include screenshots for visible UI changes. Identify schema or configuration changes explicitly.
 
 ## Security & Configuration
 
