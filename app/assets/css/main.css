@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Figtree", sans-serif;
+  --spacing-layout-sm: 0.5rem;
+  --spacing-layout-md: 1rem;
+  --spacing-layout-lg: 2rem;
+}
+
+@utility layout-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@utility layout-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@utility cms-form {
+  @apply mx-auto max-w-md;
+
+  .layout-stack > :where(button, a[role="button"]) {
+    align-self: flex-start;
+  }
+}
+
+@utility form-title {
+  @apply text-2xl font-semibold;
+}
+
+@utility form-group-title {
+  @apply mb-4 text-lg font-semibold;
+}
+
+@utility form-item-title {
+  @apply mb-2 px-1 font-medium;
+}
+
+@utility form-panel {
+  @apply rounded-lg border border-default p-4 sm:p-6;
+
+  > legend {
+    inline-size: fit-content;
+  }
+}
+
+@utility form-control {
+  width: 100%;
+}
+
+@utility form-empty {
+  @apply text-sm text-muted;
+}
+
+@utility page-drag-handle {
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  :where(.layout-stack, .layout-group)[data-gap="sm"] {
+    gap: var(--spacing-layout-sm);
+  }
+
+  :where(.layout-stack, .layout-group)[data-gap="md"] {
+    gap: var(--spacing-layout-md);
+  }
+
+  :where(.layout-stack, .layout-group)[data-gap="lg"] {
+    gap: var(--spacing-layout-lg);
+  }
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}

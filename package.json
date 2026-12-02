@@ -1,0 +1,47 @@
+{
+  "name": "nuxt-cms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.147",
+    "@iconify-json/simple-icons": "^1.2.100",
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
+    "@nuxt/ui": "^4.12.0",
+    "@nuxthub/core": "^0.10.12",
+    "@vercel/functions": "^3.12.0",
+    "@vueuse/integrations": "14.4.0",
+    "aws4fetch": "^1.0.20",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "1.0.0-rc.5",
+    "nuxt": "^4.6.3",
+    "nuxt-auth-utils": "^0.6.2",
+    "pg": "^8.23.1",
+    "sortablejs": "^1.15.7",
+    "tailwindcss": "^4.3.3",
+    "vue": "^3.5.45",
+    "vue3-icon-picker": "^1.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@types/pg": "^8.23.1",
+    "@types/sortablejs": "^1.15.9",
+    "drizzle-kit": "1.0.0-rc.5",
+    "eslint": "^10.13.0",
+    "eslint-plugin-better-tailwindcss": "^4.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.13"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
