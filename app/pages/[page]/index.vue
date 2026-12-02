@@ -18,16 +18,16 @@ const { data: page, error } = await usePublishedPage(route.params.page)
 if (error.value) {
   throw createError({
     fatal: true,
-    statusCode: error.value.statusCode ?? 500,
-    statusMessage: error.value.statusCode === 404 ? 'Page not found' : 'Could not load page'
+    status: error.value.status ?? 500,
+    statusText: error.value.status === 404 ? 'Page not found' : 'Could not load page'
   })
 }
 
 if (!page.value) {
   throw createError({
     fatal: true,
-    statusCode: 404,
-    statusMessage: 'Page not found'
+    status: 404,
+    statusText: 'Page not found'
   })
 }
 </script>

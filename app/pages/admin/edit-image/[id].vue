@@ -10,17 +10,17 @@ definePageMeta({ key: route => route.path })
 
 const route = useRoute('admin-edit-image-id')
 const params = mediaParams.safeParse(route.params)
-if (!params.success) throw createError({ statusCode: 404, statusMessage: 'Image not found', fatal: true })
+if (!params.success) throw createError({ status: 404, statusText: 'Image not found', fatal: true })
 const id = params.data.id
 const { data: image, error } = await useFetch(() => `/api/media/${id}/metadata`)
 if (error.value) {
   throw createError({
-    statusCode: error.value.statusCode ?? 500,
-    statusMessage: error.value.statusCode === 404 ? 'Image not found' : 'Could not load image',
+    status: error.value.status ?? 500,
+    statusText: error.value.status === 404 ? 'Image not found' : 'Could not load image',
     fatal: true
   })
 }
-if (!image.value) throw createError({ statusCode: 404, statusMessage: 'Image not found', fatal: true })
+if (!image.value) throw createError({ status: 404, statusText: 'Image not found', fatal: true })
 
 const saving = ref(false)
 const saveError = ref<string>()

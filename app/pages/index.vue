@@ -8,8 +8,8 @@ const { data: page, error } = await useHomePage()
 if (error.value) {
   throw createError({
     fatal: true,
-    statusCode: error.value.statusCode ?? 500,
-    statusMessage: 'Could not load home page'
+    status: error.value.status ?? 500,
+    statusText: 'Could not load home page'
   })
 }
 usePageSeo(page)

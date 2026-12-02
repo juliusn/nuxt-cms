@@ -16,7 +16,6 @@ export function usePageSeo(page: Ref<PageContent | null | undefined>) {
     description,
     ogTitle: title,
     ogDescription: description,
-    ogImage: image,
-    twitterCard: () => image() ? 'summary_large_image' : 'summary'
+    ogImage: image
   })
 }

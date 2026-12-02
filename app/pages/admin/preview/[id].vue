@@ -10,13 +10,13 @@ const { data: page, error } = await useFetch(() => `/api/pages/${route.params.id
 if (error.value) {
   throw createError({
     fatal: true,
-    statusCode: error.value.statusCode ?? 500,
-    statusMessage: error.value.statusCode === 404 ? 'Page not found' : 'Could not load page preview'
+    status: error.value.status ?? 500,
+    statusText: error.value.status === 404 ? 'Page not found' : 'Could not load page preview'
   })
 }
 
 if (!page.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+  throw createError({ status: 404, statusText: 'Page not found', fatal: true })
 }
 
 useSeoMeta({

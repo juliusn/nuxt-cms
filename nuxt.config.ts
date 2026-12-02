@@ -54,7 +54,7 @@ export default defineNuxtConfig({
 
   typescript: {
     nodeTsConfig: {
-      include: ['../*.config.ts'],
+      include: ['../*.config.ts', '../neon.ts', '../tests/**/*.ts'],
       compilerOptions: {
         types: ['drizzle-kit']
       }

@@ -8,6 +8,18 @@ export default withNuxt(
   },
   betterTailwindcss.configs['correctness-error'],
   {
+    files: ['**/*.ts', '**/*.vue'],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname
+      }
+    },
+    rules: {
+      '@typescript-eslint/no-deprecated': 'error'
+    }
+  },
+  {
     settings: {
       'better-tailwindcss': {
         entryPoint: 'app/assets/css/main.css'

@@ -28,7 +28,7 @@ useHead({
 })
 
 const title = () => error.value
-  ? `${error.value.statusCode} - ${error.value.statusMessage || 'Something went wrong'}`
+  ? `${error.value.status ?? 500} - ${error.value.statusText || 'Something went wrong'}`
   : site.value?.seo?.title || site.value?.name
 const description = () => error.value ? undefined : site.value?.seo?.description
 const image = () => error.value ? undefined : resolveSeoImageUrl(site.value?.seo?.image?.src, origin)
@@ -39,7 +39,6 @@ useSeoMeta({
   ogTitle: title,
   ogDescription: description,
   ogImage: image,
-  twitterCard: () => image() ? 'summary_large_image' : 'summary',
   robots: () => error.value ? 'noindex, nofollow' : undefined
 })
 </script>

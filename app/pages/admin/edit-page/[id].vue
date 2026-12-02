@@ -10,17 +10,17 @@ definePageMeta({ key: route => route.path })
 const route = useRoute('admin-edit-page-id')
 const pageId = Number(route.params.id)
 if (!Number.isInteger(pageId) || pageId < 1 || pageId > 2147483647) {
-  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+  throw createError({ status: 404, statusText: 'Page not found', fatal: true })
 }
 const { data: page, error } = await useFetch(() => `/api/pages/${pageId}`)
 if (error.value) {
   throw createError({
     fatal: true,
-    statusCode: error.value.statusCode ?? 500,
-    statusMessage: error.value.statusCode === 404 ? 'Page not found' : 'Could not load page'
+    status: error.value.status ?? 500,
+    statusText: error.value.status === 404 ? 'Page not found' : 'Could not load page'
   })
 }
-if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+if (!page.value) throw createError({ status: 404, statusText: 'Page not found', fatal: true })
 
 const saving = ref(false)
 const saveError = ref<string>()
