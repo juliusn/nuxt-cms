@@ -53,7 +53,7 @@ useSeoMeta({
           :src="site.logo.src"
           class="h-8 w-auto"
         >
-        <span v-else-if="site">{{ site.name }}</span>
+        <span v-else>{{ site?.name ?? "Untitled" }}</span>
       </template>
 
       <UNavigationMenu
