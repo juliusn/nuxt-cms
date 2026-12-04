@@ -34,6 +34,7 @@ export async function deleteGalleryImage(id: string) {
     )).limit(1)
     const [siteUsage] = await tx.select({ id: siteSettings.id }).from(siteSettings).where(or(
       sql`${siteSettings.logo}->>'src' = ${src}`,
+      sql`${siteSettings.favicon}->>'src' = ${src}`,
       sql`${siteSettings.seo}->'image'->>'src' = ${src}`
     )).limit(1)
     if (pageUsage || homeUsage || siteUsage) {

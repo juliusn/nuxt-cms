@@ -29,6 +29,7 @@ export default defineEventHandler(async (event) => {
   const settings = result.data
   const images = readImageUploads(form, 'site', {
     logo: settings.logo,
+    favicon: settings.favicon,
     [seoImageField]: settings.seo?.image
   })
   return saveSiteSettings(settings, images)

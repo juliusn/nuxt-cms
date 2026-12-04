@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import LayoutStack from '~/components/layout/LayoutStack.vue'
-import { UButton, UFormField, UInput, UTextarea } from '#components'
+import LayoutGroup from '~/components/layout/LayoutGroup.vue'
+import { UButton, UFieldGroup, UFormField, UInput, UTextarea } from '#components'
 import type { Section } from '#shared/types/content'
 import IconPickerField from '~/components/form/IconPickerField.vue'
 
 defineProps<{ name: string }>()
 const features = defineModel<Section['features']>({ required: true })
+
+function moveFeature(index: number, direction: -1 | 1) {
+  const destination = index + direction
+  if (destination < 0 || destination >= features.value.length) return
+  const [feature] = features.value.splice(index, 1)
+  if (feature) features.value.splice(destination, 0, feature)
+}
 </script>
 
 <template>
@@ -28,6 +36,35 @@ const features = defineModel<Section['features']>({ required: true })
       <legend class="form-item-title">
         Feature {{ index + 1 }}
       </legend>
+      <LayoutGroup>
+        <UFieldGroup>
+          <UButton
+            type="button"
+            variant="outline"
+            icon="i-lucide-arrow-up"
+            :disabled="index === 0"
+            :aria-label="`Move feature ${index + 1} up`"
+            @click="moveFeature(index, -1)"
+          />
+          <UButton
+            type="button"
+            variant="outline"
+            icon="i-lucide-arrow-down"
+            :disabled="index === features.length - 1"
+            :aria-label="`Move feature ${index + 1} down`"
+            @click="moveFeature(index, 1)"
+          />
+        </UFieldGroup>
+        <UButton
+          type="button"
+          color="error"
+          variant="outline"
+          :aria-label="`Remove feature ${index + 1}`"
+          @click="features.splice(index, 1)"
+        >
+          Remove feature
+        </UButton>
+      </LayoutGroup>
       <UFormField
         label="Title"
         :name="`${name}.${index}.title`"
@@ -62,15 +99,6 @@ const features = defineModel<Section['features']>({ required: true })
           placeholder="/about"
         />
       </UFormField>
-      <UButton
-        type="button"
-        color="error"
-        variant="outline"
-        :aria-label="`Remove feature ${index + 1}`"
-        @click="features.splice(index, 1)"
-      >
-        Remove feature
-      </UButton>
     </LayoutStack>
     <UButton
       type="button"

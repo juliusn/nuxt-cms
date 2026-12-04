@@ -35,6 +35,7 @@ export type CardWithFeatures = Feature & {
 export type SiteSettings = {
   name: string
   logo?: Image
+  favicon?: Image
   seo?: PageContent['seo']
 }
 

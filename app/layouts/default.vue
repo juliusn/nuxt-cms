@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UColorModeButton, UContainer, UHeader, UMain, UNavigationMenu, UPage, UPageBody } from '#components'
+import { UColorModeSelect, UContainer, UHeader, UMain, UNavigationMenu, UPage, UPageBody } from '#components'
 import { useError, useFetch, useHead, useRequestURL, useSeoMeta } from '#imports'
 import AdminMenu from '~/components/admin/AdminMenu.vue'
 import { useSiteSettings } from '~/composables/useSiteSettings'
@@ -15,17 +15,17 @@ const [{ data: site }, { data: navigation }] = await Promise.all([
   })
 ])
 
-useHead({
+useHead(() => ({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.ico' }
+    { rel: 'icon', href: site.value?.favicon?.src || '/favicon.ico' }
   ],
   htmlAttrs: {
     lang: 'en'
   }
-})
+}))
 
 const title = () => error.value
   ? `${error.value.status ?? 500} - ${error.value.statusText || 'Something went wrong'}`
@@ -70,8 +70,20 @@ useSeoMeta({
       </template>
 
       <template #right>
-        <UColorModeButton />
-        <AdminMenu />
+        <LayoutGroup>
+          <UColorModeSelect
+            aria-label="Color mode"
+            variant="ghost"
+            :ui="{
+              base: 'size-8 p-0',
+              leading: 'inset-0 justify-center p-0',
+              value: 'sr-only',
+              trailing: 'hidden',
+              content: 'min-w-32'
+            }"
+          />
+          <AdminMenu />
+        </LayoutGroup>
       </template>
     </UHeader>
 

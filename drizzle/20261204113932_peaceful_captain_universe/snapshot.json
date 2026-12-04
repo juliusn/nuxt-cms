@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "908950e4-52df-461f-83a9-3e62d00a996b",
+  "prevIds": [
+    "99f8fb52-f9db-4e27-9597-b3e26483720f"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "site_settings",
+        "favicon"
+      ],
+      "writes": [
+        "s|col|public.site_settings.favicon",
+        "n|col|public.site_settings.favicon",
+        "e|col|public.site_settings.favicon"
+      ],
+      "reads": [
+        "n|tbl|public.site_settings",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "site_settings",
+        "name": "favicon",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

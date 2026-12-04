@@ -48,6 +48,7 @@ export const siteSettings = snakeCase.table('site_settings', {
   id: integer().primaryKey().default(1),
   name: text().notNull(),
   logo: jsonb().$type<NonNullable<SiteSettings['logo']>>(),
+  favicon: jsonb().$type<NonNullable<SiteSettings['favicon']>>(),
   seo: jsonb().$type<NonNullable<SiteSettings['seo']>>()
 }, table => [
   check('site_settings_singleton', sql`${table.id} = 1`),

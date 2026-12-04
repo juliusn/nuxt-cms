@@ -79,6 +79,12 @@ async function onSubmit(event: FormSubmitEvent<ValidatedSiteDraft>) {
         name="logo"
         class="form-panel"
       />
+      <OptionalImageField
+        v-model="state.favicon"
+        label="Favicon"
+        name="favicon"
+        class="form-panel"
+      />
       <SeoFields v-model="state.seo" />
       <FormActions
         submit-label="Save site settings"

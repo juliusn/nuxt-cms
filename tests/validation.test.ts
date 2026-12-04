@@ -138,11 +138,12 @@ test('image files enforce JPEG, PNG, SVG and the 4 MB limit', () => {
   assert.ok(issues(mediaUploadFormSchema, { image: { file: null, alt: '' } }).includes('image.file'))
 })
 
-test('logo, page SEO, site SEO, and section images all require a valid selection', () => {
+test('logo, favicon, page SEO, site SEO, and section images all require a valid selection', () => {
   const empty = { file: null, alt: '' }
   const bad = { file: file('text/plain'), alt: '' }
   for (const selection of [empty, bad]) {
     assert.ok(issues(siteDraftSchema, { name: 'Brand', logo: selection }).includes('logo.file'))
+    assert.ok(issues(siteDraftSchema, { name: 'Brand', favicon: selection }).includes('favicon.file'))
     assert.ok(issues(siteDraftSchema, { name: 'Brand', seo: { title: 'SEO', image: selection } }).includes('seo.image.file'))
     assert.ok(issues(pageDraftSchema, { ...page, seo: { title: 'SEO', image: selection } }).includes('seo.image.file'))
     assert.ok(issues(pageDraftSchema, {
@@ -199,4 +200,27 @@ test('site drafts reset independently and serialize optional image removal and u
   body = createSiteFormData(siteDraftSchema.parse(draft))
   assert.deepEqual(JSON.parse(body.get('site') as string), { name: 'Brand' })
   assert.equal(siteToDraft(saved).logo?.alt, image.alt)
+})
+
+test('optional favicons preserve gallery selections, upload replacements, and removal', () => {
+  assert.equal(siteInputSchema.safeParse({ name: 'Brand' }).success, true)
+  const saved = { name: 'Brand', favicon: image }
+  const draft = siteToDraft(saved)
+  draft.favicon!.alt = 'Favicon'
+  assert.equal(saved.favicon.alt, image.alt)
+  let body = createSiteFormData(siteDraftSchema.parse(draft))
+  let metadata = siteInputSchema.parse(JSON.parse(body.get('site') as string))
+  assert.deepEqual(metadata.favicon, { ...image, alt: 'Favicon' })
+  assert.deepEqual([...body.keys()], ['site'])
+
+  draft.favicon!.file = file('image/png')
+  body = createSiteFormData(siteDraftSchema.parse(draft))
+  metadata = siteInputSchema.parse(JSON.parse(body.get('site') as string))
+  assert.equal(metadata.favicon?.src, undefined)
+  assert.ok(body.get('favicon') instanceof File)
+
+  draft.favicon = undefined
+  body = createSiteFormData(siteDraftSchema.parse(draft))
+  assert.deepEqual(JSON.parse(body.get('site') as string), { name: 'Brand' })
+  assert.deepEqual(siteToDraft(saved).favicon, { ...image, file: null })
 })
