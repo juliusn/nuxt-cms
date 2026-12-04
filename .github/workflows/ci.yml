@@ -71,6 +71,8 @@ jobs:
 
       - name: Build production application
         run: corepack pnpm exec vercel build --prod --token="$VERCEL_TOKEN"
+        env:
+          NITRO_PRESET: vercel
 
       - name: Apply production migrations
         run: corepack pnpm exec drizzle-kit migrate
