@@ -7,7 +7,10 @@ import LayoutStack from '~/components/layout/LayoutStack.vue'
 <template>
   <NuxtPage v-slot="{ Component, route }">
     <LayoutStack gap="lg">
-      <LayoutGroup v-if="route.name !== 'admin'">
+      <LayoutGroup
+        v-if="route.name !== 'admin'"
+        class="sticky top-(--ui-header-height) z-10 bg-default py-2"
+      >
         <UButton
           :to="{ path: '/admin', query: { panel: route.path.startsWith('/admin/edit-image/') ? 'images' : 'pages' } }"
           color="neutral"
