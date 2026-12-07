@@ -1,5 +1,5 @@
 import z from 'zod'
-import { imageSchema } from './image'
+import { sectionImageSchema } from './section-image'
 import { seoSchema } from './seo'
 import type { Page, PageContent } from '../types/content'
 
@@ -34,7 +34,7 @@ export const sectionBlockSchema = z.object({
     title: optionalText,
     description: optionalText,
     icon: optionalText,
-    image: imageSchema.optional(),
+    image: sectionImageSchema.optional(),
     features: z.array(featureSchema)
   })
 })

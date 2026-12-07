@@ -7,6 +7,10 @@ export type GalleryImage = Image & {
   id: string
 }
 
+export type SectionImage = Image & {
+  expandable?: boolean
+}
+
 type Feature = {
   title?: string
   description?: string
@@ -24,7 +28,7 @@ export type Section = {
   title?: string
   description?: string
   icon?: string
-  image?: Image
+  image?: SectionImage
   features: Feature[]
 }
 

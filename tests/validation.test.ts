@@ -154,6 +154,71 @@ test('logo, favicon, page SEO, site SEO, and section images all require a valid 
   assert.equal(imageDraftSchema.safeParse({ file: file(), alt: '' }).success, true)
 })
 
+test('section image expansion defaults to false and accepts only booleans in saved, request, and draft schemas', () => {
+  for (const schema of [pageSchema, pageInputSchema, pageDraftSchema, pageContentSchema, pageContentInputSchema, pageContentDraftSchema]) {
+    for (const expandable of [undefined, false, true]) {
+      const saved = schema.parse({
+        ...page,
+        blocks: [{ id: 'section', type: 'section', content: { features: [], image: { ...image, file: null, expandable } } }]
+      })
+      const section = saved.blocks[0]
+      assert.ok(section?.type === 'section')
+      assert.equal(section.content.image?.expandable, expandable ?? false)
+    }
+    for (const expandable of ['true', 'false', 0, 1, null]) {
+      assert.ok(issues(schema, {
+        ...page,
+        blocks: [{ id: 'section', type: 'section', content: { features: [], image: { ...image, file: null, expandable } } }]
+      }).includes('blocks.0.content.image.expandable'))
+    }
+  }
+})
+
+test('page and home page drafts preserve section image expansion through uploads, serialization, and reset', () => {
+  for (const { toDraft, draftSchema, inputSchema } of [
+    { toDraft: pageToDraft, draftSchema: pageDraftSchema, inputSchema: pageInputSchema },
+    { toDraft: pageContentToDraft, draftSchema: pageContentDraftSchema, inputSchema: pageContentInputSchema }
+  ]) {
+    for (const expandable of [false, true]) {
+      const saved = {
+        ...page,
+        blocks: [{ id: 'section', type: 'section' as const, content: { features: [], image: { ...image, expandable } } }]
+      }
+      const draft = toDraft(saved)
+      const section = draft.blocks[0]
+      assert.ok(section?.type === 'section' && section.content.image)
+      assert.equal(section.content.image.expandable, expandable)
+      section.content.image.expandable = !expandable
+      assert.equal(saved.blocks[0]!.content.image.expandable, expandable)
+
+      for (const upload of [false, true]) {
+        section.content.image.file = upload ? file() : null
+        const body = createPageFormData(draftSchema.parse(draft))
+        const metadata = inputSchema.parse(JSON.parse(body.get('page') as string))
+        const submitted = metadata.blocks[0]
+        assert.ok(submitted?.type === 'section')
+        assert.deepEqual(submitted.content.image, {
+          ...(upload ? {} : { src: image.src }),
+          alt: image.alt,
+          expandable: !expandable
+        })
+        assert.equal(body.has('section-image:section'), upload)
+      }
+
+      const reset = toDraft(saved).blocks[0]
+      assert.ok(reset?.type === 'section')
+      assert.equal(reset.content.image?.expandable, expandable)
+    }
+
+    const legacy = toDraft({
+      ...page,
+      blocks: [{ id: 'section', type: 'section', content: { features: [], image } }]
+    }).blocks[0]
+    assert.ok(legacy?.type === 'section')
+    assert.equal(legacy.content.image?.expandable, false)
+  }
+})
+
 test('gallery metadata allows decorative images and normalizes image IDs before API lookups', () => {
   assert.deepEqual(mediaMetadataSchema.parse({ alt: '  Description  ' }), { alt: 'Description' })
   assert.equal(mediaMetadataSchema.safeParse({ alt: '' }).success, true)

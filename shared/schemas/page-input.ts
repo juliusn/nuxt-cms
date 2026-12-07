@@ -1,10 +1,10 @@
 import z from 'zod'
 import { featureCardBlockSchema, pageContentSchema, pageSchema, sectionBlockSchema, validateBlockIds } from './page'
-import { imageInputSchema } from './image'
+import { sectionImageInputSchema } from './section-image'
 import { seoInputSchema } from './seo'
 
 const sectionInputSchema = sectionBlockSchema.shape.content.extend({
-  image: imageInputSchema.optional()
+  image: sectionImageInputSchema.optional()
 })
 
 export const pageContentInputSchema = pageContentSchema.extend({

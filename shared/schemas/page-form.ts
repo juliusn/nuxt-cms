@@ -1,11 +1,12 @@
 import z from 'zod'
 import { featureCardBlockSchema, pageContentSchema, pageSchema, sectionBlockSchema, validateBlockIds } from './page'
-import { appendImageToFormData, imageDraftSchema, imageToDraft } from './image'
+import { appendImageToFormData, imageToDraft } from './image'
+import { sectionImageDraftSchema } from './section-image'
 import { appendSeoToFormData, seoDraftSchema, seoToDraft } from './seo'
 import { pageContentInputSchema, pageInputSchema, sectionImageField } from './page-input'
 import type { Page, PageContent } from '../types/content'
 
-const sectionDraftSchema = sectionBlockSchema.shape.content.extend({ image: imageDraftSchema.optional() })
+const sectionDraftSchema = sectionBlockSchema.shape.content.extend({ image: sectionImageDraftSchema.optional() })
 
 export const pageContentDraftSchema = pageContentInputSchema.extend({
   seo: seoDraftSchema.optional(),
@@ -52,7 +53,10 @@ export function createPageFormData(draft: ValidatedPageContentDraft) {
   const blocks = draft.blocks.map((block) => {
     if (block.type !== 'section' || !block.content.image) return block
 
-    const image = appendImageToFormData(body, sectionImageField(block.id), block.content.image)
+    const image = {
+      ...appendImageToFormData(body, sectionImageField(block.id), block.content.image),
+      expandable: block.content.image.expandable
+    }
     return { ...block, content: { ...block.content, image } }
   })
 

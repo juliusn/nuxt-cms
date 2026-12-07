@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UFormField, UInput, UTextarea } from '#components'
+import { UFormField, UInput, USwitch, UTextarea } from '#components'
 import type { SectionDraft } from '#shared/schemas/page-form'
 import OptionalImageField from '~/components/form/OptionalImageField.vue'
 import IconPickerField from '~/components/form/IconPickerField.vue'
@@ -38,7 +38,18 @@ const section = defineModel<SectionDraft>({ required: true })
     v-model="section.image"
     label="Section image"
     :name="`${name}.image`"
-  />
+  >
+    <UFormField
+      v-if="section.image"
+      :name="`${name}.image.expandable`"
+    >
+      <USwitch
+        v-model="section.image.expandable"
+        label="Allow image expansion"
+        description="Let visitors open this image at full resolution in a modal."
+      />
+    </UFormField>
+  </OptionalImageField>
   <PageFeaturesFields
     v-model="section.features"
     :name="`${name}.features`"

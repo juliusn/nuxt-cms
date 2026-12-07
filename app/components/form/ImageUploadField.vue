@@ -40,7 +40,7 @@ function selectImage(file: File | FileUploadItem | null | undefined) {
 
 function selectGalleryImage(selected: GalleryImage) {
   selectionError.value = undefined
-  image.value = { src: selected.src, alt: selected.alt, file: null }
+  image.value = { ...image.value, src: selected.src, alt: selected.alt, file: null }
 }
 </script>
 

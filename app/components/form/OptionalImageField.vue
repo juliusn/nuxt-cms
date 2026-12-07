@@ -18,6 +18,7 @@ const image = defineModel<ImageDraft>()
         v-model="image"
         :name="name"
       />
+      <slot />
       <UButton
         type="button"
         color="error"
