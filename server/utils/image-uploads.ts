@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { blob } from 'hub:blob'
+import { getBlobStorage } from './blob-storage'
 import type { ImageInput } from '../../shared/schemas/image'
 import type { Image } from '../../shared/types/content'
 
@@ -21,6 +21,7 @@ export function resolveUploadedImage(image: ImageInput | undefined, key: string,
 }
 
 export async function withImageUploads<T>(images: ImageUpload[], save: (uploaded: UploadedImages) => Promise<T>) {
+  const blob = getBlobStorage()
   const uploadedPaths: string[] = []
   const records: UploadedImages = new Map()
 

@@ -1,10 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { defineNuxtConfig } from 'nuxt/config'
 
-if (process.env.AWS_ENDPOINT_URL_S3 && (!process.env.AWS_REGION || !process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY)) {
-  throw new Error('Neon object storage requires AWS_REGION, AWS_ACCESS_KEY_ID, and AWS_SECRET_ACCESS_KEY')
-}
-
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -40,16 +36,11 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-06-30',
 
   hub: {
-    blob: process.env.AWS_ENDPOINT_URL_S3
-      ? {
-          driver: 's3',
-          bucket: 'media',
-          endpoint: process.env.AWS_ENDPOINT_URL_S3,
-          region: process.env.AWS_REGION!,
-          accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-          secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!
-        }
-      : true
+    // Local fallback only; S3 is configured at runtime in server/utils/blob-storage.ts.
+    blob: {
+      driver: 'fs',
+      dir: '.data/blob'
+    }
   },
 
   typescript: {

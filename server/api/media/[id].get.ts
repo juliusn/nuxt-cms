@@ -1,9 +1,9 @@
 import { eq } from 'drizzle-orm'
 import { createError, defineEventHandler, getValidatedRouterParams, setHeader } from 'h3'
-import { blob } from 'hub:blob'
 import { mediaParams } from '../../../shared/schemas/media'
 import { db } from '../../db'
 import { media } from '../../db/schema'
+import { getBlobStorage } from '../../utils/blob-storage'
 
 export default defineEventHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, mediaParams.parse)
@@ -12,5 +12,5 @@ export default defineEventHandler(async (event) => {
 
   setHeader(event, 'Content-Security-Policy', 'sandbox')
   setHeader(event, 'X-Content-Type-Options', 'nosniff')
-  return blob.serve(event, record.storageKey)
+  return getBlobStorage().serve(event, record.storageKey)
 })

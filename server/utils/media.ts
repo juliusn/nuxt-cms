@@ -1,9 +1,9 @@
 import { eq, or, sql } from 'drizzle-orm'
 import { createError } from 'h3'
-import { blob } from 'hub:blob'
 import type { GalleryImage } from '../../shared/types/content'
 import { db } from '../db'
 import { homePage, media, pages, siteSettings } from '../db/schema'
+import { getBlobStorage } from './blob-storage'
 
 export const mediaFields = { id: media.id, alt: media.alt }
 
@@ -43,7 +43,7 @@ export async function deleteGalleryImage(id: string) {
 
     // Keep the storage key available for retry until the file has been deleted.
     try {
-      await blob.delete(record.storageKey)
+      await getBlobStorage().delete(record.storageKey)
     } catch (error) {
       if (!(error instanceof Error && 'statusCode' in error && error.statusCode === 404)) throw error
     }
