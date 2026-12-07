@@ -21,7 +21,7 @@
 }
 
 @utility cms-form {
-  @apply mx-auto max-w-md;
+  @apply mx-auto w-full max-w-3xl;
 
   .layout-stack > :where(button, a[role="button"]) {
     align-self: flex-start;
