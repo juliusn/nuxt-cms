@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { $fetch, createError, useToast } from '#imports'
+import { $fetch, createError, navigateTo, useToast } from '#imports'
 import { ref } from 'vue'
 import { createPageFormData } from '#shared/schemas/page-form'
 import type { ValidatedPageContentDraft } from '#shared/schemas/page-form'
@@ -25,10 +25,14 @@ async function savePage(draft: ValidatedPageContentDraft) {
   saveError.value = undefined
 
   try {
-    page.value = await $fetch('/api/home-page', { method: 'PUT', body: createPageFormData(draft) })
+    try {
+      page.value = await $fetch('/api/home-page', { method: 'PUT', body: createPageFormData(draft) })
+    } catch {
+      saveError.value = 'The home page could not be saved. Your changes are still here; please try again.'
+      return
+    }
     toast.add({ title: 'Home page saved', color: 'success' })
-  } catch {
-    saveError.value = 'The home page could not be saved. Your changes are still here; please try again.'
+    await navigateTo('/admin?panel=pages')
   } finally {
     saving.value = false
   }

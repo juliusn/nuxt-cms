@@ -29,7 +29,7 @@ async function createPage(draft: ValidatedPageDraft) {
     }
 
     toast.add({ title: 'Page created', description: 'Saved as an unpublished draft.', color: 'success' })
-    await navigateTo('/admin')
+    await navigateTo('/admin?panel=pages')
   } finally {
     saving.value = false
   }

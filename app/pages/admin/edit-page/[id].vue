@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { $fetch, createError, definePageMeta, refreshNuxtData, useFetch, useRoute, useToast } from '#imports'
+import { $fetch, createError, definePageMeta, navigateTo, refreshNuxtData, useFetch, useRoute, useToast } from '#imports'
 import { ref } from 'vue'
 import { createPageFormData } from '#shared/schemas/page-form'
 import type { ValidatedPageDraft } from '#shared/schemas/page-form'
@@ -46,6 +46,7 @@ async function savePage(draft: ValidatedPageDraft) {
     }
     toast.add({ title: 'Page saved', color: 'success' })
     await refreshNuxtData('public-navigation')
+    await navigateTo('/admin?panel=pages')
   } finally {
     saving.value = false
   }
